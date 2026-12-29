@@ -1,0 +1,6 @@
+# 演示断言失败：用于观察 normal/debug 的 FAIL 明细行与 quiet 的内联 FAIL。
+method: GET
+url: '{{ env.HOST }}/health'
+assert:
+  - 'status == 201'
+  - '$(json, body).data.count > 10'

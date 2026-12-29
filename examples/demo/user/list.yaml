@@ -1,0 +1,24 @@
+# 演示：pre 前置调用、steps.<as> 跨 API 引用、数组多候选（headers / query）、capture。
+method: GET
+url: '{{ env.HOST }}/users'
+query:
+  page:
+    - '{{ env.MY_PAGE }}'        # 取第一个有值的候选
+    - '1'
+  optional: '{{ env.NOT_DEFINED }}'  # 全部为空 → 该参数不发送
+headers:
+  Authorization:
+    - 'Bearer {{ $(json, steps.login.body).data.token }}'  # pre 的响应
+    - 'Bearer {{ env.TOKEN_FALLBACK }}'                    # 回退候选
+pre:
+  - call: '../auth/login'        # 相对当前 API 目录，支持多级路径
+    as: login
+capture:
+  firstName: $(json, body).data.items[0].name
+  loginToken: $(json, steps.login.body).data.token
+assert:
+  - 'status == 200'
+  - '$(json, body).code == 0'
+  - '$(json, body).data.page == 2'
+  - '$(json, body).data.items[0].id == 1'
+  - 'vars.loginToken == "TOKEN_FROM_SERVER"'

@@ -1,0 +1,12 @@
+# 演示：非 200 的成功断言（201）、raw body、多级目录导航。
+method: POST
+url: '{{ env.HOST }}/orders'
+headers:
+  Content-Type: text/plain
+body:
+  raw: 'order for {{ env.API_USER }}'
+capture:
+  orderId: $(json, body).data.order_id
+assert:
+  - 'status == 201'
+  - '$(json, body).code == 0'

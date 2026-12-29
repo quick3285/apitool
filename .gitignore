@@ -1,0 +1,14 @@
+# Rust
+debug
+target
+*.log
+**/*.rs.bk
+*.pdb
+**/mutants.out*/
+rustc-ice-*.txt
+
+# Mac
+.DS_Store
+
+# AI
+.workbuddy

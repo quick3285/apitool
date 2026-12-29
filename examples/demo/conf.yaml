@@ -1,0 +1,11 @@
+# 全局配置（可选）。字段可通过 {{ conf.<点路径> }} 引用。
+log:
+  level: normal                 # quiet | normal | debug
+
+request:
+  timeout: 8s                   # 支持 10s / 2m
+  headers:                      # 默认请求头；API 声明的同名头整体覆盖
+    User-Agent: apitool/0.1
+    Accept: application/json
+
+app_name: demo-app              # 自定义字段，供 {{ conf.app_name }} 引用

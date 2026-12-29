@@ -1,0 +1,3 @@
+# 最简单的 API：没有 assert，使用默认断言 status == 200。
+method: GET
+url: '{{ env.HOST }}/health'

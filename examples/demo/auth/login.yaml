@@ -1,0 +1,18 @@
+# 演示：{{ }} 插值、$(shell) / $(json) 公式、capture、assert 条件表达式。
+method: POST
+url: '{{ env.HOST }}/auth/login'
+headers:
+  Content-Type: application/json
+  X-Tenant: '{{ conf.app_name }}'
+body:
+  json:
+    username: '{{ env.API_USER }}'
+    password: '{{ env.API_PASS }}'   # env 值里的 $(shell) 在引用时才求值
+capture:
+  token: $(json, body).data.token
+  code: status
+  reqId: header.X-Request-Id
+assert:
+  - 'status == 200'
+  - '$(json, body).code == 0'
+  - '$(json, body).data.user == "dev_user"'
